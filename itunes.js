@@ -1,8 +1,8 @@
 // iTunes Search API: albumhoes, jaartal en 30-seconden preview.
 // Eerst JSONP (omzeilt CORS), daarna een gewone fetch als reserve.
 
-import { jsonp, fetchJson, createLimiter } from '../net.js';
-import { yearOf } from '../util.js';
+import { jsonp, fetchJson, createLimiter } from './net.js';
+import { yearOf } from './util.js';
 
 const BASE = 'https://itunes.apple.com/search';
 const limit = createLimiter(900); // Apple adviseert ±20 verzoeken/minuut; we cachen daarom agressief

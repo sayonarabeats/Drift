@@ -123,7 +123,7 @@ export async function downloadFile(filename, content, type) {
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 registerSink({ id: 'text', label: 'Copy', icon: 'copy', run: async (pl) => { await copyText(toText(pl)); return 'List copied'; } });
-registerSink({ id: 'csv', label: 'CSV', icon: 'download', run: async (pl) => { await downloadFile(`${slug(pl.name)}.csv`, toCSV(pl), 'text/csv;charset=utf-8'); return 'CSV ready'; } });
+registerSink({ id: 'csv', label: 'Export', icon: 'download', run: async (pl) => { await downloadFile(`${slug(pl.name)}.csv`, toCSV(pl), 'text/csv;charset=utf-8'); return 'CSV ready'; } });
 
 // ---- Versie 2 (nog niet actief) ----------------------------------
 // registerSink({

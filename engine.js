@@ -14,15 +14,15 @@ import { trackKey, titleKey, randInt, pickOne, weightedIndex } from './util.js';
 import { fameTier, passesFame, passesCountry, passesEra, eraRange, excludedByTags } from './filters.js';
 
 export const DRIFT_LEVELS = {
-  1: { name: 'Close', desc: 'Stays near your starting point: only the most closely related artists, always returning to the core. Perfect for digging deep into one genre.',
+  1: { name: 'Close', desc: 'Stays right next to where you started. Perfect for one genre.',
        top: 6, bias: 2.5, anchor: 0.75, core: 4, hops: [1, 1], tagJump: 0, trackDepth: 4, sameArtist: 0.2 },
-  2: { name: 'Side paths', desc: 'Closely related, with the occasional side street. The genre stays recognisable.',
+  2: { name: 'Nearby', desc: 'Mostly similar, with the odd surprise.',
        top: 12, bias: 1.4, anchor: 0.4, core: 8, hops: [1, 1], tagJump: 0, trackDepth: 6, sameArtist: 0.08 },
-  3: { name: 'Wander', desc: 'Each step may land a little further from home. After 25 tracks you end up somewhere else.',
+  3: { name: 'Wander', desc: 'Slowly drifts somewhere new.',
        frac: [0, 0.5], bias: 0.5, anchor: 0.12, core: 12, hops: [1, 1], tagJump: 0.06, trackDepth: 10, sameArtist: 0 },
-  4: { name: 'Get lost', desc: 'Deliberately picks less obvious neighbours and sometimes jumps to a side genre via a tag.',
+  4: { name: 'Explore', desc: 'Takes the less obvious turns.',
        frac: [0.15, 0.8], bias: 0, anchor: 0, core: 0, hops: [1, 2], tagJump: 0.15, trackDepth: 20, sameArtist: 0 },
-  5: { name: 'Free fall', desc: 'Several hops per track, deep side paths and tag jumps: far outside your comfort zone.',
+  5: { name: 'Far out', desc: 'Leaves your comfort zone behind.',
        frac: [0.35, 1], bias: -0.7, anchor: 0, core: 0, hops: [2, 3], tagJump: 0.3, trackDepth: 40, sameArtist: 0 },
 };
 
@@ -75,7 +75,7 @@ export async function* drift({ seed, filters, catalog, memory, target = 25, sign
   const blockedTrack = (k) => mem.on && mem.history.has('tracks', k, mem.days);
 
   // ---------- startpunt ----------
-  yield { type: 'status', text: 'Finding your starting point…' };
+  yield { type: 'status', text: 'Getting started…' };
   let start;
   const text = seed.text.trim();
   if (seed.type === 'tag') {
@@ -191,7 +191,7 @@ export async function* drift({ seed, filters, catalog, memory, target = 25, sign
     if (signal?.aborted) return;
     if (!relaxed && mem.on && mem.blockArtists && attempts > target * 5 && produced < target) {
       relaxed = true;
-      yield { type: 'status', text: 'Few new artists left here — allowing familiar artists with unheard tracks…' };
+      yield { type: 'status', text: 'Letting a few familiar artists back in…' };
     }
 
     // 1) terug naar de kern?
@@ -216,7 +216,7 @@ export async function* drift({ seed, filters, catalog, memory, target = 25, sign
     const stepSeen = new Set([current.key]);
     let from = current, next = null, detours = 0;
     for (let h = 0; h < hops + detours; h++) {
-      yield { type: 'status', text: `Exploring neighbours of ${from.name}…` };
+      yield { type: 'status', text: `Following ${from.name}…` };
       const raw = await neighbours(from);
       if (signal?.aborted) return;
       const last = h === hops + detours - 1;
@@ -245,14 +245,14 @@ export async function* drift({ seed, filters, catalog, memory, target = 25, sign
       detours++;
     }
     if (!next) {
-      yield { type: 'status', text: 'Dead end — backtracking to an earlier turn…' };
+      yield { type: 'status', text: 'Trying another route…' };
       current = pickOne(chain);
       continue;
     }
     visited.add(next.key);
 
     // 4) artiest-filters; afgewezen artiesten dienen als brug om verder te lopen
-    yield { type: 'status', text: `Checking ${next.name}…` };
+    yield { type: 'status', text: `Listening to ${next.name}…` };
     const why = await rejection(next);
     if (signal?.aborted) return;
     chain.push(next);

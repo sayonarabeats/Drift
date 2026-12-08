@@ -2,9 +2,9 @@
 
 // ---------- Bekendheid-rem ----------
 export const FAME_OPTIONS = [
-  ['all', 'Everything'],
-  ['mid', 'Mid-tier & smaller'],
-  ['underground', 'Underground / niche'],
+  ['all', 'All'],
+  ['mid', 'Lesser known'],
+  ['underground', 'Hidden gems'],
 ];
 
 // Grenzen per bron. Last.fm = unieke luisteraars, Deezer = fans.
@@ -32,7 +32,7 @@ export function passesFame(tier, setting) {
 // ---------- Tijdperk ----------
 const NOW = new Date().getFullYear();
 export const ERA_PRESETS = [
-  ['all', 'All years', null, null],
+  ['all', 'Any time', null, null],
   ['1950s', '1950s', 1950, 1959],
   ['1960s', '1960s', 1960, 1969],
   ['1970s', '1970s', 1970, 1979],
@@ -64,20 +64,20 @@ export function passesEra(year, range) {
 // ---------- Uitsluit-tags ----------
 export const EXCLUDE_TAGS = {
   live: {
-    label: 'live',
+    label: 'Live versions',
     title: /[([-–]\s*live\b|\blive (at|from|in|on|session|version|recording|edit)\b|\(live\)|\[live\]/i,
     album: /\blive (at|in|from|on)\b|\(live\)|\blive!?$|^live\b/i,
   },
-  remix: { label: 'remix', title: /\bremix(ed)?\b|\brmx\b|\b(club|extended|dub|radio|vip) mix\b|\bre-?edit\b|\brework\b/i, album: /\bremix(es)?\b/i },
-  acoustic: { label: 'acoustic', title: /\bacoustic\b|\bunplugged\b|\bstripped\b/i, album: /\bacoustic\b|\bunplugged\b/i },
+  remix: { label: 'Remixes', title: /\bremix(ed)?\b|\brmx\b|\b(club|extended|dub|radio|vip) mix\b|\bre-?edit\b|\brework\b/i, album: /\bremix(es)?\b/i },
+  acoustic: { label: 'Acoustic versions', title: /\bacoustic\b|\bunplugged\b|\bstripped\b/i, album: /\bacoustic\b|\bunplugged\b/i },
   karaoke: {
-    label: 'karaoke',
+    label: 'Karaoke & covers',
     title: /\bkaraoke\b|originally performed|in the style of|backing track|made famous/i,
     album: /\bkaraoke\b/i,
     artist: /\bkaraoke\b|tribute|cover band/i,
   },
-  instrumental: { label: 'instrumental', title: /\binstrumental\b/i, album: /\binstrumentals?\b/i },
-  demo: { label: 'demo', title: /\bdemo\b/i, album: /\bdemos\b/i },
+  instrumental: { label: 'Instrumentals', title: /\binstrumental\b/i, album: /\binstrumentals?\b/i },
+  demo: { label: 'Demos', title: /\bdemo\b/i, album: /\bdemos\b/i },
 };
 
 export function excludedByTags(song, tags = []) {

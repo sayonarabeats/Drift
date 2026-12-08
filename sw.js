@@ -1,12 +1,10 @@
 // Drift Radio serviceworker: app-shell offline beschikbaar, API-verkeer altijd live.
-const VERSION = 'drift-v1.1.1';
+const VERSION = 'drift-v1.2.0';
 const SHELL = [
-  './', './index.html', './manifest.json', './css/app.css',
-  './js/main.js', './js/util.js', './js/storage.js', './js/net.js', './js/filters.js',
-  './js/catalog.js', './js/engine.js', './js/player.js',
-  './js/sources/lastfm.js', './js/sources/deezer.js', './js/sources/itunes.js', './js/sources/musicbrainz.js',
-  './js/output/playlist.js', './js/output/links.js',
-  './icons/icon.svg', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png',
+  './', './index.html', './manifest.json',
+  './main.js', './util.js', './storage.js', './net.js', './filters.js', './catalog.js', './engine.js', './player.js',
+  './lastfm.js', './deezer.js', './itunes.js', './musicbrainz.js', './playlist.js', './links.js',
+  './icon.svg', './icon-192.png', './icon-512.png', './apple-touch-icon.png',
 ];
 
 self.addEventListener('install', (e) => {

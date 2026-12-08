@@ -9,10 +9,10 @@
 //   nummer-rangorde    : Last.fm top-tracks (met sleutel), anders iTunes-volgorde
 
 import { cached } from './storage.js';
-import { createLastfm } from './sources/lastfm.js';
-import { deezer } from './sources/deezer.js';
-import { itunes } from './sources/itunes.js';
-import { musicbrainz } from './sources/musicbrainz.js';
+import { createLastfm } from './lastfm.js';
+import { deezer } from './deezer.js';
+import { itunes } from './itunes.js';
+import { musicbrainz } from './musicbrainz.js';
 import { artistKey, artistMatches, titleKey, yearOf, pickOne } from './util.js';
 
 const DAY = 864e5;

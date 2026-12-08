@@ -1,8 +1,8 @@
 // Deezer publieke API via JSONP (geen sleutel, geen CORS nodig).
 // Levert sleutelvrije "verwante artiesten", fan-aantallen (populariteit) en reserve-previews.
 
-import { jsonp, createLimiter } from '../net.js';
-import { artistKey } from '../util.js';
+import { jsonp, createLimiter } from './net.js';
+import { artistKey } from './util.js';
 
 const BASE = 'https://api.deezer.com';
 const limit = createLimiter(130); // Deezer: 50 verzoeken / 5 s

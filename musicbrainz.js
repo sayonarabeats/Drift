@@ -1,8 +1,8 @@
 // MusicBrainz API: herkomstland, tags en sleutelvrije reserve voor "verwant via tag".
 // Max. 1 verzoek per seconde (rate-limit van MusicBrainz).
 
-import { fetchJson, createLimiter } from '../net.js';
-import { artistKey } from '../util.js';
+import { fetchJson, createLimiter } from './net.js';
+import { artistKey } from './util.js';
 
 const BASE = 'https://musicbrainz.org/ws/2';
 const limit = createLimiter(1100);

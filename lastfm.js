@@ -1,8 +1,8 @@
 // Last.fm API (optioneel, met eigen gratis sleutel). Ondersteunt CORS.
 // Docs: https://www.last.fm/api
 
-import { fetchJson, createLimiter } from '../net.js';
-import { arr } from '../util.js';
+import { fetchJson, createLimiter } from './net.js';
+import { arr } from './util.js';
 
 const BASE = 'https://ws.audioscrobbler.com/2.0/';
 
