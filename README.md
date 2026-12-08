@@ -2,39 +2,6 @@
 
 Een PWA die nieuwe muziek vindt via een kettingreactie van verwante artiesten, zonder in een algoritme-loop te blijven hangen. Alles draait in de browser, zonder backend.
 
-## Online zetten met GitHub Pages
-
-1. Maak op github.com een nieuwe **public** repository, bijvoorbeeld `drift-radio`, zonder README.
-2. Zet de bestanden erin. `index.html` moet in de **hoofdmap** van de repo staan, niet in een submap.
-   - Via de browser: *Add file → Upload files* → sleep de inhoud van deze map erin → *Commit changes*.
-   - Via de terminal: `git remote add origin https://github.com/JOUWNAAM/drift-radio.git` en daarna `git push -u origin main`.
-3. Ga naar *Settings → Pages* en kies bij *Source* "Deploy from a branch". Kies dan branch `main` en map `/ (root)`, en klik op *Save*.
-4. Na 1–2 minuten staat de app op `https://JOUWNAAM.github.io/drift-radio/`.
-
-**Updates:** pas bij elke wijziging `VERSION` aan in `sw.js` (bijv. `drift-v1.0.1`). Anders blijven telefoons de oude, gecachte versie tonen.
-
-## Andere gratis hosts
-
-Het is een statische map en er is geen build-stap nodig.
-
-- **Cloudflare Pages**: *Create project → Direct upload* → sleep de map `drift-radio` erin.
-- **Vercel**: `npx vercel` in deze map, of importeer de map via het dashboard (framework: *Other*).
-- **GitHub Pages**: push de inhoud naar een repo → *Settings → Pages → Deploy from branch*. Subpaden zoals `/drift-radio/` werken, omdat alle paden relatief zijn.
-
-De PWA en de serviceworker hebben **https** nodig. Lokaal testen kan met `python3 -m http.server` (localhost telt als veilig). Openen via `file://` werkt níet, omdat ES-modules dat blokkeren.
-
-## Bronnen
-
-| Doel | Met Last.fm-sleutel | Zonder sleutel (open modus) |
-|---|---|---|
-| Verwante artiesten | `artist.getSimilar` (100 met score) | Deezer `/artist/{id}/related` (JSONP), anders MusicBrainz-tags |
-| Verwante nummers (startpunt = nummer) | `track.getSimilar` | – |
-| Genre-tag als startpunt | `tag.getTopArtists` | MusicBrainz-zoeken op `tag:` |
-| Bekendheid | Last.fm-luisteraars | Deezer-fans |
-| Land | MusicBrainz | MusicBrainz |
-| Hoes, jaartal, preview van 30 s | iTunes Search (JSONP met fetch als reserve), anders Deezer | idem |
-
-Deezer is toegevoegd als sleutelvrije bron voor verwantschap, omdat MusicBrainz zelf geen "similar artists" heeft.
 
 ## Architectuur
 
