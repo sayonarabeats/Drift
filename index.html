@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0c10">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Drift Radio: discover new music through a chain reaction that really wanders away from where you started.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Drift Radio">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/app.css">
+  <title>Drift Radio</title>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="currentColor"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M5 6.2v11.6a.9.9 0 0 0 1.4.75L15 12.75a.9.9 0 0 0 0-1.5L6.4 5.45A.9.9 0 0 0 5 6.2z" fill="currentColor"/><rect x="16.5" y="5" width="2.6" height="14" rx="1" fill="currentColor"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="M19 6.2v11.6a.9.9 0 0 1-1.4.75L9 12.75a.9.9 0 0 1 0-1.5l8.6-5.8A.9.9 0 0 1 19 6.2z" fill="currentColor"/><rect x="4.9" y="5" width="2.6" height="14" rx="1" fill="currentColor"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M7 3.5h10a1.5 1.5 0 0 1 1.5 1.5v15.2a.6.6 0 0 1-.95.5L12 16.9l-5.55 3.8a.6.6 0 0 1-.95-.5V5A1.5 1.5 0 0 1 7 3.5z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
+    <symbol id="i-saved" viewBox="0 0 24 24"><path d="M7 3.5h10a1.5 1.5 0 0 1 1.5 1.5v15.2a.6.6 0 0 1-.95.5L12 16.9l-5.55 3.8a.6.6 0 0 1-.95-.5V5A1.5 1.5 0 0 1 7 3.5z" fill="currentColor" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
+    <symbol id="i-radio" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M3 14c2.5-4 5-4 7.5 0s5 4 7.5 0 2.5-2 3-2"/><path d="M3 9c2.5-4 5-4 7.5 0s5 4 7.5 0" opacity=".45"/></g></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v2.4M12 18.8v2.4M21.2 12h-2.4M5.2 12H2.8M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7M18.5 18.5l-1.7-1.7M7.2 7.2 5.5 5.5" stroke-linecap="round"/></g></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></g></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></g></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7h15M9.5 7V4.8h5V7M6.5 7l.9 12.2a1 1 0 0 0 1 .9h7.2a1 1 0 0 0 1-.9L17.5 7"/></g></symbol>
+    <symbol id="i-out" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v4.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/></g></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-logo" viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" fill="#16181f"/><path d="M9 28c4-7 8-7 12 0s8 7 12 0 5-5 6-5" fill="none" stroke="#ff8a3d" stroke-width="3.4" stroke-linecap="round"/><path d="M9 20c4-7 8-7 12 0s8 7 12 0" fill="none" stroke="#6ee7c8" stroke-width="3" stroke-linecap="round" opacity=".85"/></symbol>
+  </defs>
+</svg>
+
+<header class="topbar">
+  <div class="brand"><svg class="logo"><use href="#i-logo"/></svg><span>Drift Radio</span></div>
+  <button class="badge" id="sourceBadge" data-goto="settings" type="button"></button>
+</header>
+
+<main id="main">
+  <!-- ============ RADIO ============ -->
+  <section class="view active" id="view-radio" aria-label="Radio">
+    <div class="card seed">
+      <div class="seg" id="seedType" role="radiogroup" aria-label="Starting point type">
+        <button type="button" data-type="artist" role="radio">Artist</button>
+        <button type="button" data-type="track" role="radio">Track</button>
+        <button type="button" data-type="tag" role="radio">Genre tag</button>
+      </div>
+      <form id="seedForm" autocomplete="off">
+        <input id="seedInput" class="input big" type="text" enterkeyhint="go" spellcheck="false" autocapitalize="off" aria-label="Starting point">
+        <button class="btn primary big" id="goBtn" type="submit"><svg><use href="#i-radio"/></svg><span>Start drift</span></button>
+      </form>
+    </div>
+
+    <details class="card filters" id="filtersPanel">
+      <summary>
+        <span class="sum-title">Filters</span>
+        <span class="sum-chips" id="filterSummary"></span>
+      </summary>
+
+      <div class="field">
+        <div class="field-head"><label for="drift">Drift level</label><output id="driftOut"></output></div>
+        <input type="range" id="drift" min="1" max="5" step="1" class="drift-range">
+        <div class="drift-scale" aria-hidden="true"><span>Close</span><span>Side paths</span><span>Wander</span><span>Get lost</span><span>Free fall</span></div>
+        <p class="help" id="driftDesc"></p>
+      </div>
+
+      <div class="field">
+        <div class="field-head"><span>Popularity brake</span></div>
+        <div class="seg small" id="fameSeg" role="radiogroup" aria-label="Popularity"></div>
+      </div>
+
+      <div class="field two">
+        <div>
+          <label for="eraPreset">Era</label>
+          <select id="eraPreset" class="input"></select>
+        </div>
+        <div>
+          <label for="country">Country / region</label>
+          <select id="country" class="input"></select>
+        </div>
+      </div>
+      <div class="field era-custom" id="eraCustom" hidden>
+        <input id="eraFrom" class="input" type="number" inputmode="numeric" min="1900" max="2100" aria-label="From year">
+        <span>to</span>
+        <input id="eraTo" class="input" type="number" inputmode="numeric" min="1900" max="2100" aria-label="To year">
+      </div>
+
+      <div class="field">
+        <div class="field-head"><span>Skip tracks containing</span></div>
+        <div class="chips" id="excludeChips"></div>
+      </div>
+
+      <div class="field">
+        <label class="switch">
+          <input type="checkbox" id="memToggle">
+          <span class="track-sw"></span>
+          <span class="sw-text">Anti-repeat memory<small id="memInfo"></small></span>
+        </label>
+      </div>
+    </details>
+
+    <div class="card run" id="runPanel" hidden>
+      <div class="run-row">
+        <div class="run-text"><strong id="runCount">0 / 25</strong><span id="runStatus">…</span></div>
+        <button class="btn ghost small" id="cancelBtn" type="button">Stop</button>
+      </div>
+      <div class="bar"><div id="runBar"></div></div>
+    </div>
+
+    <div class="chain-wrap" id="chainWrap" hidden>
+      <div class="chain" id="chain" aria-label="The drift path"></div>
+    </div>
+
+    <div class="list-head" id="resultsHead" hidden>
+      <div>
+        <h2 id="resultsTitle">Your drift</h2>
+        <p class="muted small" id="resultsMeta"></p>
+      </div>
+      <div class="head-actions" id="runActions"></div>
+    </div>
+    <ol class="tracks" id="results"></ol>
+
+    <div class="empty" id="emptyRadio">
+      <svg class="empty-art"><use href="#i-logo"/></svg>
+      <h3>Start somewhere. End up somewhere else.</h3>
+      <p>Pick an artist, track or genre tag. Drift Radio follows a chain reaction of related artists, and at every step it picks a weighted random neighbour instead of the obvious one.</p>
+      <p class="muted small">Tip: set drift to <b>1</b> to stay inside a single genre.</p>
+    </div>
+  </section>
+
+  <!-- ============ BEWAARD ============ -->
+  <section class="view" id="view-saved" aria-label="Saved">
+    <div class="list-head">
+      <div>
+        <h2>Saved</h2>
+        <p class="muted small" id="savedMeta"></p>
+      </div>
+      <div class="head-actions" id="savedActions"></div>
+    </div>
+    <ol class="tracks" id="savedList"></ol>
+    <div class="empty" id="emptySaved">
+      <svg class="empty-art"><use href="#i-saved"/></svg>
+      <h3>Nothing saved yet</h3>
+      <p>Tap the bookmark icon on a track to save it here.</p>
+    </div>
+  </section>
+
+  <!-- ============ INSTELLINGEN ============ -->
+  <section class="view" id="view-settings" aria-label="Settings">
+    <h2 class="page-title">Settings</h2>
+
+    <div class="card">
+      <h3>Last.fm API key <span class="muted">(optional)</span></h3>
+      <p class="help">Without a key, Drift Radio uses open sources (Deezer related artists, MusicBrainz, iTunes). With a key you get Last.fm similarity scores, listener counts, genre tags and "similar tracks". <a href="https://www.last.fm/api/account/create" target="_blank" rel="noopener">Get a free key ↗</a></p>
+      <input id="lfKey" class="input mono" type="text" autocomplete="off" spellcheck="false" placeholder="32 characters, e.g. 3f2a…">
+      <div class="row gap">
+        <button class="btn primary" id="lfSave" type="button">Save &amp; test</button>
+        <button class="btn ghost" id="lfRemove" type="button">Remove</button>
+      </div>
+      <p class="help" id="lfStatus" role="status"></p>
+    </div>
+
+    <div class="card">
+      <h3>Anti-repeat memory</h3>
+      <p class="help" id="memCounts"></p>
+      <div class="field">
+        <label for="memDays">Remember for</label>
+        <div class="row gap center">
+          <input id="memDays" class="input" type="number" inputmode="numeric" min="1" max="365" style="max-width:110px">
+          <span class="muted">days</span>
+        </div>
+      </div>
+      <label class="switch"><input type="checkbox" id="memGenerated"><span class="track-sw"></span><span class="sw-text">Remember generated tracks<small>Not just what you played, but everything that appeared in a list.</small></span></label>
+      <label class="switch"><input type="checkbox" id="memArtists"><span class="track-sw"></span><span class="sw-text">Skip artists too<small>Off = only avoid the same tracks; an artist may come back with a different track.</small></span></label>
+      <button class="btn danger" id="memClear" type="button"><svg><use href="#i-trash"/></svg><span>Clear memory</span></button>
+    </div>
+
+    <div class="card">
+      <h3>Previews</h3>
+      <div class="field">
+        <label for="storefront">iTunes store country (for previews &amp; artwork)</label>
+        <select id="storefront" class="input"></select>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Add to home screen</h3>
+      <p class="help"><b>iPhone:</b> Safari → Share button → "Add to Home Screen". <b>Android:</b> Chrome menu → "Install app".</p>
+      <button class="btn ghost" id="cacheClear" type="button">Clear API cache</button>
+      <p class="help muted" id="versionInfo"></p>
+    </div>
+  </section>
+</main>
+
+<!-- ============ MINI-SPELER ============ -->
+<div class="player" id="player" hidden>
+  <div class="pl-progress" id="plProgress" role="slider" aria-label="Preview position" tabindex="0"><div id="plBar"></div></div>
+  <div class="pl-row">
+    <img id="plArt" class="pl-art" alt="">
+    <div class="pl-meta">
+      <div class="pl-title" id="plTitle"></div>
+      <div class="pl-artist" id="plArtist"></div>
+    </div>
+    <button class="icon-btn" id="plSave" type="button" aria-label="Save"><svg><use href="#i-save"/></svg></button>
+    <button class="icon-btn" id="plPrev" type="button" aria-label="Previous"><svg><use href="#i-prev"/></svg></button>
+    <button class="icon-btn play" id="plPlay" type="button" aria-label="Play"><svg><use href="#i-play"/></svg></button>
+    <button class="icon-btn" id="plNext" type="button" aria-label="Next"><svg><use href="#i-next"/></svg></button>
+  </div>
+</div>
+
+<nav class="tabbar" aria-label="Navigation">
+  <button class="tab active" data-view="radio" type="button"><svg><use href="#i-radio"/></svg><span>Radio</span></button>
+  <button class="tab" data-view="saved" type="button"><svg><use href="#i-save"/></svg><span>Saved</span><b class="count" id="savedCount" hidden></b></button>
+  <button class="tab" data-view="settings" type="button"><svg><use href="#i-gear"/></svg><span>Settings</span></button>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
